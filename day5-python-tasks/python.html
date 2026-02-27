@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Logic Gallery - Feb 27</title>
+    <style>
+        :root {
+            --bg: #020617;
+            --sidebar: #0f172a;
+            --accent: #00ff88; /* Neon Green for Tech look */
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            color: var(--text);
+            /* TECH GRID PATTERN */
+            background-color: var(--bg);
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Sidebar Menu */
+        #sidebar {
+            width: 320px;
+            background: var(--sidebar);
+            border-right: 2px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            padding: 25px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+            border-bottom: 1px solid #334155;
+        }
+
+        .category-header {
+            background: #020617;
+            padding: 12px 20px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .task-item {
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 1px solid #1e293b;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .task-item:hover { 
+            background: rgba(0, 255, 136, 0.1); 
+            color: var(--accent);
+        }
+        
+        .task-item.active {
+            background: var(--accent);
+            color: #000;
+            font-weight: bold;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Screenshot Area */
+        #content {
+            flex-grow: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .screenshot-container {
+            width: 100%;
+            max-width: 950px;
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            background: #000;
+            min-height: 550px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .no-image {
+            text-align: center;
+            color: #64748b;
+        }
+
+        .task-info {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .task-info h2 { color: var(--accent); margin: 0; font-size: 1.8rem; }
+        .task-info p { color: #94a3b8; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <div class="header">Python Logic - Feb 27</div>
+    <div id="menu-content"></div>
+</div>
+
+<div id="content">
+    <div class="task-info">
+        <h2 id="display-title">Select Logic Task</h2>
+        <p id="display-desc">Click task to view code execution screenshot</p>
+    </div>
+
+    <div class="screenshot-container" id="image-frame">
+        <div class="no-image" id="placeholder-text">
+            <p style="font-size: 2rem;">🚀</p>
+            <p>Waiting for Screenshot Selection</p>
+            <small>Ensure images are in the 'images/' folder</small>
+        </div>
+        <img src="" id="task-img" style="display: none;">
+    </div>
+</div>
+
+<script>
+    const taskData = {
+        // 1 - 10: List & String Logic
+        1: { title: "Rotate List to Right", img: "images/task1.png" },
+        2: { title: "Longest Substring Search", img: "images/task2.png" },
+        3: { title: "String Compression (Counts)", img: "images/task3.png" },
+        4: { title: "Find Duplicate Words", img: "images/task4.png" },
+        5: { title: "Circular Rotation Check", img: "images/task5.png" },
+        6: { title: "Find Non-Unique Elements", img: "images/task6.png" },
+        7: { title: "First Repeating Element Index", img: "images/task7.png" },
+        8: { title: "Anagram Word Grouping", img: "images/task8.png" },
+        9: { title: "Remove Consecutive Duplicates", img: "images/task9.png" },
+        10: { title: "Split List into Chunks", img: "images/task10.png" },
+
+        // 11 - 20: Dictionaries & Files
+        11: { title: "Invert a Dictionary", img: "images/task11.png" },
+        12: { title: "Merge Multiple Dictionaries", img: "images/task12.png" },
+        13: { title: "Sort Dict by Values (Desc)", img: "images/task13.png" },
+        14: { title: "Element Frequency Counter", img: "images/task14.png" },
+        15: { title: "Key with Maximum Value", img: "images/task15.png" },
+        16: { title: "Convert Lists to Dictionary", img: "images/task16.png" },
+        17: { title: "Filter Dict (Value > 50)", img: "images/task17.png" },
+        18: { title: "Nested Student Records", img: "images/task18.png" },
+        19: { title: "Flatten Nested Dictionary", img: "images/task19.png" },
+        20: { title: "File Character Counter", img: "images/task20.png" },
+
+        // 21 - 30: Recursion & Functions
+        21: { title: "Recursive Power (x^n)", img: "images/task21.png" },
+        22: { title: "Recursive Factorial", img: "images/task22.png" },
+        23: { title: "Recursive Fibonacci", img: "images/task23.png" },
+        24: { title: "Function Time Decorator", img: "images/task24.png" },
+        25: { title: "Product of Variable Args", img: "images/task25.png" },
+        26: { title: "Recursive String Reverse", img: "images/task26.png" },
+        27: { title: "Lambda Even Number Filter", img: "images/task27.png" },
+        28: { title: "Higher-Order Functions", img: "images/task28.png" },
+        29: { title: "Manual Fibonacci Memoization", img: "images/task29.png" },
+        30: { title: "Password Strength Validator", img: "images/task30.png" },
+
+        // 31 - 40: Files & Error Handling
+        31: { title: "Word Frequency in File", img: "images/task31.png" },
+        32: { title: "Non-Overwriting File Copy", img: "images/task32.png" },
+        33: { title: "ZeroDivisionError Handler", img: "images/task33.png" },
+        34: { title: "Custom Age Exception", img: "images/task34.png" },
+        35: { title: "CSV Salary Filter (>50k)", img: "images/task35.png" },
+        36: { title: "FileNotFound Safe Opener", img: "images/task36.png" },
+        37: { title: "Error Logging (Try-Except)", img: "images/task37.png" },
+        38: { title: "JSON Field Parser", img: "images/task38.png" },
+        39: { title: "File Read Retry (3 Times)", img: "images/task39.png" },
+        40: { title: "Append User Input to File", img: "images/task40.png" },
+
+        // 41 - 50: Advanced Logic
+        41: { title: "Unique Pairs (Given Diff)", img: "images/task41.png" },
+        42: { title: "Happy Number Determination", img: "images/task42.png" },
+        43: { title: "Find Majority Element", img: "images/task43.png" },
+        44: { title: "Intersection of Three Lists", img: "images/task44.png" },
+        45: { title: "Unique Character Check", img: "images/task45.png" },
+        46: { title: "Stack Simulation (Push/Pop)", img: "images/task46.png" },
+        47: { title: "Queue via collections.deque", img: "images/task47.png" },
+        48: { title: "Cycle Detection (Floyd's)", img: "images/task48.png" },
+        49: { title: "IPv4 Address Validator", img: "images/task49.png" },
+        50: { title: "CLI Task Manager System", img: "images/task50.png" }
+    };
+
+    function buildMenu() {
+        const menu = document.getElementById('menu-content');
+        const groups = [
+            { name: "1 - 10: List & String", start: 1, end: 10 },
+            { name: "11 - 20: Dicts & Files", start: 11, end: 20 },
+            { name: "21 - 30: Recursion", start: 21, end: 30 },
+            { name: "31 - 40: Errors & Files", start: 31, end: 40 },
+            { name: "41 - 50: Advanced", start: 41, end: 50 }
+        ];
+
+        groups.forEach(group => {
+            let cat = document.createElement('div');
+            cat.className = 'category-header';
+            cat.innerText = group.name;
+            menu.appendChild(cat);
+
+            for(let i = group.start; i <= group.end; i++) {
+                let item = document.createElement('div');
+                item.className = 'task-item';
+                item.innerText = `${i}. ${taskData[i].title}`;
+                item.onclick = () => showImage(i, item);
+                menu.appendChild(item);
+            }
+        });
+    }
+
+    function showImage(id, element) {
+        document.querySelectorAll('.task-item').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+
+        const data = taskData[id];
+        const imgTag = document.getElementById('task-img');
+        const placeholder = document.getElementById('placeholder-text');
+        const desc = document.getElementById('display-desc');
+
+        document.getElementById('display-title').innerText = `Task ${id}`;
+        desc.innerText = data.title;
+        
+        if (data && data.img) {
+            imgTag.src = data.img;
+            imgTag.style.display = 'block';
+            placeholder.style.display = 'none';
+        }
+    }
+
+    buildMenu();
+</script>
+
+</body>
+</html>
